@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.1.6] - 2026-12-14
+### Changed
+- Fixed the quick links and UCP "Your topics" links not appearing when the session ID is in the URL (cookies disabled)
+- Fixed the quick links "Your topics" link getting a literal "&amp;sid" when the session ID is in the URL
+- Added an upper bound to the phpBB version constraint (<4.0.0@dev)
+
 ## [1.1.5] - 2020-07-07
 ### Changed
 - Fixed the ampersand in the User Topics link found in the page header menu and in the main page of the UCP.

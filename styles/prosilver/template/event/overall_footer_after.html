@@ -1,12 +1,14 @@
 {% if U_SEARCH_SELF_TOPICS || U_SEARCH_USER_TOPICS %}
 <script>
 var uSearchUser = '{U_SEARCH_USER}'.replace(/\&amp;/g, '&'); // Change &amp; into & in the URL
+var uSearchSelf = '{U_SEARCH_SELF}'.replace(/&amp;/g, '&');
+var uSearchSelfTopics = '{U_SEARCH_SELF_TOPICS}'.replace(/&amp;/g, '&');
 
 {% if U_SEARCH_SELF_TOPICS %}
 // Add "Your Topics" to the navigation Quick Links
-$('#quick-links li a[href="{U_SEARCH_SELF}"]').closest('li').after(function() {
+$('#quick-links li a[href="' + uSearchSelf + '"]').closest('li').after(function() {
 	var $li	= $(this).clone();
-	var $a	= $li.find('a').attr('href', "{U_SEARCH_SELF_TOPICS}");
+	var $a	= $li.find('a').attr('href', uSearchSelfTopics);
 	var $in	= $a.find('span').length ? $a.find('span') : $a;	// phpBB3.2 has a span, phpBB3.1 does not
 	$in.html("{LA_PRIMEUSERTOPICS_SEARCH_SELF_TOPICS}");
 	return $li;

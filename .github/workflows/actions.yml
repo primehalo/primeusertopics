@@ -21,7 +21,7 @@ jobs:
     steps:
 
     - name: Actions Checkout
-      uses: actions/checkout@v1
+      uses: actions/checkout@v4
 
     - name: Actions Setup - Copy to Temp Location
       run: |
@@ -29,7 +29,7 @@ jobs:
           cp -R . ../tmp
     - name: Actions Setup - Clone phpBB
       run: |
-          git clone --depth=1 git://github.com/phpbb/phpbb.git phpBB3 --branch=$PHPBB_BRANCH
+          git clone --depth=1 https://github.com/phpbb/phpbb.git phpBB3 --branch=$PHPBB_BRANCH
     - name: Actions Setup - Composer Install/Remove/Require
       run: |
           cd phpBB3/phpBB
