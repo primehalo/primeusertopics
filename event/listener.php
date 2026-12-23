@@ -32,8 +32,8 @@ class listener implements EventSubscriberInterface
 	* @param \phpbb\auth\auth			$auth		Auth object
 	* @param \phpbb\template\template 	$template	Template object
 	* @param \phpbb\user				$user		User object
-	* @param $root_path					$root_path	phpBB root path
-	* @param $phpExt					$phpExt		php file extension
+	* @param string					$root_path	phpBB root path
+	* @param string					$phpExt		php file extension
 	*/
 	public function __construct(
 		\phpbb\auth\auth $auth,
@@ -58,8 +58,8 @@ class listener implements EventSubscriberInterface
 	static public function getSubscribedEvents()
 	{
 		return array(
-			'core.memberlist_prepare_profile_data'	=> 'memberlist_prepare_profile_data',
-			'core.page_header_after'				=> 'page_header_after',
+			'core.memberlist_view_profile'	=> 'memberlist_view_profile',
+			'core.page_header_after'		=> 'page_header_after',
 		);
 	}
 
@@ -70,13 +70,12 @@ class listener implements EventSubscriberInterface
 	* @return null
 	* @access public
 	*/
-	public function memberlist_prepare_profile_data($event)
+	public function memberlist_view_profile($event)
 	{
 		if ($this->auth->acl_get('u_search'))
 		{
 			$this->user->add_lang_ext('primehalo/primeusertopics', 'primeusertopics');
-			$data = $event['data'];
-			$user_id = $data['user_id'];
+			$user_id = (int) $event['member']['user_id'];
 			$this->template->assign_var('U_SEARCH_USER_TOPICS',	 append_sid("{$this->root_path}search.{$this->php_ext}", "author_id=$user_id&amp;sr=topics&amp;sf=firstpost"));
 		}
 	}
@@ -90,9 +89,9 @@ class listener implements EventSubscriberInterface
 	*/
 	public function page_header_after($event)
 	{
-		$user_id = $this->user->data['user_id'];
-		if ($user_id != ANONYMOUS)
+		if ($this->user->data['is_registered'] && $this->auth->acl_get('u_search'))
 		{
+			$user_id = (int) $this->user->data['user_id'];
 			$this->user->add_lang_ext('primehalo/primeusertopics', 'primeusertopics');
 			$this->template->assign_var('U_SEARCH_SELF_TOPICS',	 append_sid("{$this->root_path}search.{$this->php_ext}", "author_id=$user_id&amp;sr=topics&amp;sf=firstpost"));
 		}
